@@ -1,4 +1,5 @@
 import { getProduct } from '@/lib/api';
+import RingConfigurator from '@/components/RingConfigurator';
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -16,14 +17,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     <div className="bg-white">
       <div className="pt-6">
         {/* Image gallery */}
-        <div className="mx-auto mt-6 max-w-2xl sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-3 lg:gap-x-8 lg:px-8">
-          <div className="aspect-h-4 aspect-w-3 hidden overflow-hidden rounded-lg lg:block">
-            <img
-              src={imageUrl}
-              alt={product.name}
-              className="h-full w-full object-cover object-center"
-            />
-          </div>
+        {/* Configurator */}
+        <div className="mx-auto mt-6 max-w-7xl sm:px-6 lg:px-8">
+             <RingConfigurator />
         </div>
 
         {/* Product info */}
@@ -33,7 +29,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
 
           {/* Options */}
-          <div className="mt-4 lg:row-span-3 lg:mt-0">
+          {/* Options - Hidden as Configurator handles this now */}
+          {/* <div className="mt-4 lg:row-span-3 lg:mt-0">
             <h2 className="sr-only">Product information</h2>
             <p className="text-3xl tracking-tight text-gray-900">${product.price}</p>
 
@@ -45,7 +42,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 Add to bag
               </button>
             </form>
-          </div>
+          </div> */}
 
           <div className="py-10 lg:col-span-2 lg:col-start-1 lg:border-r lg:border-gray-200 lg:pb-16 lg:pr-8 lg:pt-6">
             {/* Description and details */}
