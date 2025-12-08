@@ -1,6 +1,11 @@
 import { getCategories, getProducts } from '@/lib/api';
 import ProductCard from '@/components/ProductCard';
 import CategoryCard from '@/components/CategoryCard';
+import RingSizeGuide from '@/components/RingSizeGuide';
+import Testimonials from '@/components/Testimonials';
+import BlogSection from '@/components/BlogSection';
+import FAQ from '@/components/FAQ';
+import CustomOrderCTA from '@/components/CustomOrderCTA';
 
 export default async function Home() {
   const categories = await getCategories();
@@ -35,6 +40,12 @@ export default async function Home() {
             ))}
           </div>
         </div>
+
+        <CustomOrderCTA />
+        <RingSizeGuide />
+        <Testimonials />
+        <BlogSection />
+        <FAQ />
       </div>
     </div>
   );
