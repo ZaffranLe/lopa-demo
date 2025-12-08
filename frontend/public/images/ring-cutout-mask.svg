@@ -1,0 +1,20 @@
+<svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <mask id="hole">
+      <!-- White rectangle = Visible -->
+      <rect width="100%" height="100%" fill="white"/>
+      <!-- Black circle = Hidden (The Gem) -->
+      <circle cx="200" cy="215" r="56" fill="black"/>
+    </mask>
+  </defs>
+  
+  <!-- The shape itself doesn't matter much as long as it covers the area and applies the mask, 
+       but for use as a mask-image resource, we usually just want the alpha channel. 
+       Let's output a black shape with a hole. 
+       Wait, for CSS mask-image: 
+       opaque pixels = visible content. 
+       transparent pixels = hidden content.
+  -->
+  
+  <rect width="100%" height="100%" fill="black" mask="url(#hole)" />
+</svg>

@@ -116,5 +116,21 @@ export const MOCK_PRODUCTS: Product[] = [
             alternativeText: 'Diamond Stud Earrings'
           }
         ]
+      },
+      {
+        id: 6,
+        documentId: 'prod_custom_ring',
+        name: 'Pro Custom Ring',
+        slug: 'pro-custom-ring',
+        description: 'The ultimate customizable ring. Choose your metal and your gemstone for a look that is uniquely yours.',
+        price: 1599.00,
+        category: MOCK_CATEGORIES[0], // Rings
+        images: [
+          {
+            id: 206,
+            url: '/images/ring-silver.png', // Using the silver base as preview
+            alternativeText: 'Pro Custom Ring'
+          }
+        ]
       }
 ];

@@ -1,5 +1,6 @@
 import { getProduct } from '@/lib/api';
 import RingConfigurator from '@/components/RingConfigurator';
+import AdvancedRingConfigurator from '@/components/AdvancedRingConfigurator';
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -19,7 +20,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         {/* Image gallery */}
         {/* Configurator */}
         <div className="mx-auto mt-6 max-w-7xl sm:px-6 lg:px-8">
-             <RingConfigurator />
+             {slug === 'pro-custom-ring' ? <AdvancedRingConfigurator /> : <RingConfigurator />}
         </div>
 
         {/* Product info */}
