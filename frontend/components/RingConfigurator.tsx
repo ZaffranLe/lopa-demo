@@ -19,23 +19,31 @@ export default function RingConfigurator() {
     <div className="flex flex-col md:flex-row gap-12 items-center justify-center p-8 bg-gray-50 rounded-2xl shadow-sm border border-gray-100 max-w-5xl mx-auto my-10">
       
       {/* --- LEFT: The Image Viewer --- */}
-      <div className="relative w-[400px] h-[400px] shadow-2xl rounded-xl overflow-hidden bg-white ring-1 ring-gray-200">
+      <div className="relative w-full max-w-[400px] aspect-square shadow-2xl rounded-xl overflow-hidden bg-white ring-1 ring-gray-200 grid grid-cols-1 grid-rows-1">
         
         {/* Layer 1: Base Image (The Ring) */}
-        <img 
-          src="/images/ring.jpg" 
-          alt="Ring Base"
-          className="absolute top-0 left-0 w-full h-full object-cover z-10"
+        <div 
+          className="col-start-1 row-start-1 w-full h-full z-10"
+          style={{
+            backgroundImage: 'url(/images/ring.jpg)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat'
+          }}
+          role="img" 
+          aria-label="Ring Base"
         />
 
         {/* Layer 2: Color Overlay (The Magic) */}
         <div 
-          className="absolute top-0 left-0 w-full h-full z-20 pointer-events-none transition-colors duration-300 ease-in-out"
+          className="col-start-1 row-start-1 w-full h-full z-20 pointer-events-none transition-colors duration-300 ease-in-out"
           style={{
             backgroundColor: selectedColor.hex,
             mixBlendMode: 'color', // Tries to keep the texture while changing color
             maskImage: 'url(/images/ring-mask.svg)',
             WebkitMaskImage: 'url(/images/ring-mask.svg)',
+            maskPosition: 'center',
+            WebkitMaskPosition: 'center',
             maskSize: 'cover',
             WebkitMaskSize: 'cover'
           }}
@@ -44,12 +52,14 @@ export default function RingConfigurator() {
         {/* Layer 3: Reflection Restore (Optional) */}
         {/* Adds the white sparkles back on top if 'color' mode makes them too dull */}
         <div 
-          className="absolute top-0 left-0 w-full h-full z-30 pointer-events-none"
+          className="col-start-1 row-start-1 w-full h-full z-30 pointer-events-none"
           style={{
              backgroundImage: 'url(/images/ring.jpg)',
              mixBlendMode: 'lighten', 
              maskImage: 'url(/images/ring-mask.svg)',
              WebkitMaskImage: 'url(/images/ring-mask.svg)',
+             maskPosition: 'center',
+             WebkitMaskPosition: 'center',
              maskSize: 'cover',
              opacity: 0.3 // Adjust this: 0.0 = Flat color, 1.0 = Very shiny
           }}

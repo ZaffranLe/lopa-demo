@@ -8,7 +8,7 @@ export const MOCK_CATEGORIES: Category[] = [
     slug: 'rings',
     image: {
       id: 101,
-      url: 'https://images.unsplash.com/photo-1626202489242-4f30c6a5362e?q=80&w=600&auto=format&fit=crop', // Real image from Unsplash
+      url: '/images/cat-rings.jpg',
       alternativeText: 'Elegant gold ring'
     }
   },
@@ -19,7 +19,7 @@ export const MOCK_CATEGORIES: Category[] = [
     slug: 'necklaces',
     image: {
       id: 102,
-      url: 'https://images.unsplash.com/photo-1599643478518-17488fbbcd75?q=80&w=600&auto=format&fit=crop', // Real image from Unsplash
+      url: '/images/cat-necklaces.jpg',
       alternativeText: 'Diamond necklace'
     }
   },
@@ -30,7 +30,7 @@ export const MOCK_CATEGORIES: Category[] = [
       slug: 'earrings',
       image: {
         id: 103,
-        url: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=600&auto=format&fit=crop', // Real image from Unsplash
+        url: '/images/cat-earrings.jpg',
         alternativeText: 'Diamond earrings'
       }
     }
@@ -48,7 +48,7 @@ export const MOCK_PRODUCTS: Product[] = [
     images: [
       {
         id: 201,
-        url: 'https://images.unsplash.com/photo-1626202489242-4f30c6a5362e?q=80&w=800&auto=format&fit=crop',
+        url: '/images/prod-gold-ring.jpg',
         alternativeText: 'Classic Gold Band'
       }
     ]
@@ -64,7 +64,7 @@ export const MOCK_PRODUCTS: Product[] = [
     images: [
       {
         id: 202,
-        url: 'https://images.unsplash.com/photo-1605100804763-ebea232a937a?q=80&w=800&auto=format&fit=crop',
+        url: '/images/prod-diamond-ring.jpg',
         alternativeText: 'Solitaire Diamond Ring'
       }
     ]
@@ -80,7 +80,7 @@ export const MOCK_PRODUCTS: Product[] = [
     images: [
       {
         id: 203,
-        url: 'https://images.unsplash.com/photo-1599643477877-507bee2d03cc?q=80&w=800&auto=format&fit=crop',
+        url: '/images/prod-pearl-necklace.jpg',
         alternativeText: 'Freshwater Pearl Necklace'
       }
     ]
@@ -96,7 +96,7 @@ export const MOCK_PRODUCTS: Product[] = [
       images: [
         {
           id: 204,
-          url: 'https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?q=80&w=800&auto=format&fit=crop',
+          url: '/images/prod-gold-necklace.jpg',
           alternativeText: 'Gold Chain Necklace'
         }
       ]
@@ -112,7 +112,7 @@ export const MOCK_PRODUCTS: Product[] = [
         images: [
           {
             id: 205,
-            url: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=800&auto=format&fit=crop',
+            url: '/images/prod-diamond-studs.jpg',
             alternativeText: 'Diamond Stud Earrings'
           }
         ]
