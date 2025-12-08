@@ -12,8 +12,25 @@ const GEM_COLORS = [
   { name: 'Onyx', hex: '#353839', class: 'bg-gray-800' },
 ];
 
+import { useCart } from '@/context/CartContext';
+
 export default function RingConfigurator() {
   const [selectedColor, setSelectedColor] = useState(GEM_COLORS[0]);
+  const { addToCart } = useCart();
+
+  const handleAddToCart = () => {
+    addToCart({
+      productId: 101, // Mock ID for Simple Ring
+      name: 'Custom Gem Ring',
+      price: 299.99,
+      image: '/images/ring.jpg',
+      quantity: 1,
+      options: {
+        gemColor: selectedColor.name,
+      }
+    });
+    alert('Added to cart!');
+  };
 
   return (
     <div className="flex flex-col md:flex-row gap-12 items-center justify-center p-8 bg-gray-50 rounded-2xl shadow-sm border border-gray-100 max-w-5xl mx-auto my-10">
@@ -70,39 +87,42 @@ export default function RingConfigurator() {
       <div className="flex flex-col gap-6 w-full max-w-xs">
         <div>
           <h2 className="text-2xl font-serif font-bold text-gray-900">Custom Gem Ring</h2>
-          <p className="text-gray-500 mt-1">Select a gemstone to visualize.</p>
+          <p className="text-gray-500 mt-1">Select a gemstone to visualize your perfect ring.</p>
+          <p className="text-xl font-medium text-gray-900 mt-2">$299.99</p>
         </div>
 
-        {/* Color Grid */}
-        <div className="grid grid-cols-3 gap-4">
-          {GEM_COLORS.map((color) => (
-            <button
-              key={color.name}
-              onClick={() => setSelectedColor(color)}
-              className={`
-                group relative flex flex-col items-center gap-2 p-3 rounded-xl border transition-all duration-200
-                ${selectedColor.name === color.name 
-                  ? 'border-black bg-gray-100 shadow-md transform scale-105' 
-                  : 'border-gray-200 hover:border-gray-400 hover:bg-white'}
-              `}
-            >
-              <span 
-                className={`w-10 h-10 rounded-full shadow-inner border border-black/10 ${color.class}`} 
-                style={{ backgroundColor: color.hex }}
-              />
-              <span className="text-xs font-medium text-gray-700">{color.name}</span>
-            </button>
-          ))}
+        <div>
+          <label className="text-sm font-medium text-gray-900">Gemstone Color</label>
+          <div className="mt-3 flex flex-wrap gap-3">
+            {GEM_COLORS.map((color) => (
+              <button
+                key={color.name}
+                onClick={() => setSelectedColor(color)}
+                className={`
+                  w-10 h-10 rounded-full border-2 focus:outline-none transition-all duration-200
+                  ${selectedColor.name === color.name 
+                    ? 'border-gray-900 scale-110 shadow-md' 
+                    : 'border-transparent hover:scale-105 hover:shadow-sm'}
+                `}
+                aria-label={`Select ${color.name}`}
+              >
+                <span className={`block w-full h-full rounded-full ${color.class}`} style={{ backgroundColor: color.class ? undefined : color.hex }} />
+              </button>
+            ))}
+          </div>
+          <p className="mt-2 text-sm text-gray-500 font-medium">{selectedColor.name}</p>
         </div>
 
-        <div className="h-px bg-gray-200 w-full" />
-
-        <div className="flex gap-3">
-          <button className="flex-1 bg-black text-white py-3 px-4 rounded-lg font-medium hover:bg-gray-800 transition flex items-center justify-center gap-2">
-            Add to Cart — $1,299
+        <div className="pt-6 border-t border-gray-100 flex gap-3">
+          <button 
+            onClick={handleAddToCart}
+            className="flex-1 bg-gray-900 text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-800 transition shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
+          >
+            Add to Bag
           </button>
-          <button className="p-3 border border-gray-300 rounded-lg hover:bg-gray-50 text-gray-600">
-            <Download size={20} />
+          
+          <button className="p-3 text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition" aria-label="Reset">
+             <RefreshCcw size={20} />
           </button>
         </div>
       </div>
